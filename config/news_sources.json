@@ -26,5 +26,50 @@
     "category": "aggregator",
     "enabled": false,
     "validation": "pending"
+  },
+  {
+    "name": "Axios",
+    "website": "https://www.axios.com",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "Axios"
+  },
+  {
+    "name": "New York Times Politics",
+    "website": "https://www.nytimes.com/section/politics",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "New York Times"
+  },
+  {
+    "name": "New York Times",
+    "website": "https://www.nytimes.com",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "New York Times"
+  },
+  {
+    "name": "HuffPost",
+    "website": "https://www.huffpost.com/",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "HuffPost"
+  },
+  {
+    "name": "Al Jazeera",
+    "website": "https://www.aljazeera.com/",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "Al Jazeera"
   }
 ]
