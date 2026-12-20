@@ -22,6 +22,15 @@ flowchart TD
  G --> H{Human publication approval}
 ```
 
+## Editorial Desk local preview
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run dashboard.py --server.address 127.0.0.1
+```
+
+Start with synthetic demo or explicitly select candidate feeds. Review evidence manually, configure scripts and optionally draft with an OpenAI API key and model ID. See [setup and limitations](docs/editorial-desk.md).
+
 ## Current implementation
 
 RADAR v0.1 is a deterministic prototype that ingests local headline records or RSS/Atom feeds, groups identical normalized headlines and ranks them by freshness and number of distinct reporting domains. It does not verify claims or infer political importance.
@@ -53,6 +62,6 @@ P0: live discovery → evidence retrieval → editorial ideas → LLM-assisted s
 
 P1: dashboard, export and SEO. P2: authorized narration, licensed visuals, rendering and distribution.
 
-No LLM, voice synthesis, video rendering or publishing integration is implemented yet. Synthetic fixtures are not actual news. All publication decisions remain with a human editor.
+Optional LLM drafting adapter is implemented but not validated with a live API request. No voice synthesis, video rendering or publishing integration is implemented. Synthetic fixtures are not actual news. All publication decisions remain with a human editor.
 
 Independent personal project; no employer data or affiliation implied.
