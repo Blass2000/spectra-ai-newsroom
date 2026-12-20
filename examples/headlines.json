@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Example council publishes draft budget",
+    "url": "https://news.example/a",
+    "published": "2026-12-20T13:00:00Z"
+  },
+  {
+    "title": "Example council publishes draft budget!",
+    "url": "https://civic.example/b",
+    "published": "2026-12-20T14:00:00Z"
+  },
+  {
+    "title": "Example agency releases annual report",
+    "url": "https://news.example/c",
+    "published": "2026-12-20T09:00:00Z"
+  },
+  {
+    "title": "Old example",
+    "url": "https://news.example/old",
+    "published": "2026-12-15T09:00:00Z"
+  }
+]
