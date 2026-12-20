@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.request import urlopen, Request
 from agents.radar import parse_feed, discover
 from agents.editor import ideas
+from agents.cluster import cluster
 
 def run(registry, fetch, now, limit=5):
     records, health = [], []
@@ -19,7 +20,7 @@ def run(registry, fetch, now, limit=5):
             health.append({"source":source["name"],"parsed":len(items),"status":"parsed" if items else "empty"})
         except Exception as exc:
             health.append({"source":source["name"],"status":"error","error":type(exc).__name__})
-    candidates = discover(records, now)
+    candidates = cluster(discover(records, now))
     return {"as_of":now.isoformat(),"health":health,"candidate_count":len(candidates),"ideas":ideas(candidates,limit),"notice":"Unverified discovery only; review sources and relevance before scripting."}
 
 def fetch(url):
