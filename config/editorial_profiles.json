@@ -1,0 +1,28 @@
+{
+  "default": {
+    "minutes": 3,
+    "words_per_minute": 145,
+    "tone": "analytical",
+    "format": "policy explainer",
+    "opening": "verified fact"
+  },
+  "formats": [
+    "breaking news",
+    "policy explainer",
+    "historical analysis",
+    "accountability",
+    "fact-check"
+  ],
+  "tones": [
+    "analytical",
+    "conversational",
+    "professional newsroom",
+    "documentary"
+  ],
+  "duration_minutes": [
+    2,
+    3,
+    4,
+    5
+  ]
+}
