@@ -4,55 +4,58 @@
     "url": "https://www.federalregister.gov/documents/search.rss",
     "category": "primary",
     "enabled": false,
-    "validation": "pending"
+    "validation": "candidate_unverified"
   },
   {
     "name": "BBC US and Canada",
     "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending"
+    "validation": "candidate_unverified"
   },
   {
     "name": "NPR Politics",
     "url": "https://feeds.npr.org/1014/rss.xml",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending"
+    "validation": "candidate_unverified"
   },
   {
     "name": "Google News US",
     "url": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
     "category": "aggregator",
     "enabled": false,
-    "validation": "pending"
+    "validation": "candidate_unverified"
   },
   {
     "name": "Axios",
     "website": "https://www.axios.com",
-    "url": null,
+    "url": "https://api.axios.com/feed/",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "Axios"
+    "validation": "candidate_unverified",
+    "publisher": "Axios",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "New York Times Politics",
     "website": "https://www.nytimes.com/section/politics",
-    "url": null,
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "New York Times"
+    "validation": "candidate_unverified",
+    "publisher": "New York Times",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "New York Times",
     "website": "https://www.nytimes.com",
-    "url": null,
+    "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "New York Times"
+    "validation": "candidate_unverified",
+    "publisher": "New York Times",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "HuffPost",
@@ -66,11 +69,12 @@
   {
     "name": "Al Jazeera",
     "website": "https://www.aljazeera.com/",
-    "url": null,
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "Al Jazeera"
+    "validation": "candidate_unverified",
+    "publisher": "Al Jazeera",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "Reuters",
@@ -93,47 +97,52 @@
   {
     "name": "Politico",
     "website": "https://www.politico.com",
-    "url": null,
+    "url": "https://rss.politico.com/politics-news.xml",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "Politico"
+    "validation": "candidate_unverified",
+    "publisher": "Politico",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "The Hill",
     "website": "https://thehill.com",
-    "url": null,
+    "url": "https://thehill.com/feed/",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "The Hill"
+    "validation": "candidate_unverified",
+    "publisher": "The Hill",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "ProPublica",
     "website": "https://www.propublica.org",
-    "url": null,
+    "url": "https://www.propublica.org/feeds/propublica/main",
     "category": "investigative",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "ProPublica"
+    "validation": "candidate_unverified",
+    "publisher": "ProPublica",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "Fox News",
     "website": "https://www.foxnews.com",
-    "url": null,
+    "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "Fox News"
+    "validation": "candidate_unverified",
+    "publisher": "Fox News",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "The Guardian",
     "website": "https://www.theguardian.com/us",
-    "url": null,
+    "url": "https://www.theguardian.com/us-news/rss",
     "category": "reporting",
     "enabled": false,
-    "validation": "pending",
-    "publisher": "The Guardian"
+    "validation": "candidate_unverified",
+    "publisher": "The Guardian",
+    "feed_reference": "https://sevenlights.org/about/source-feeds/ ; https://feeder.co/knowledge-base/rss-content/rss-lists-popular-and-useful-rss-feeds/"
   },
   {
     "name": "Congress.gov",
