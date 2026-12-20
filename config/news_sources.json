@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Federal Register",
+    "url": "https://www.federalregister.gov/documents/search.rss",
+    "category": "primary",
+    "enabled": false,
+    "validation": "pending"
+  },
+  {
+    "name": "BBC US and Canada",
+    "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending"
+  },
+  {
+    "name": "NPR Politics",
+    "url": "https://feeds.npr.org/1014/rss.xml",
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending"
+  },
+  {
+    "name": "Google News US",
+    "url": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
+    "category": "aggregator",
+    "enabled": false,
+    "validation": "pending"
+  }
+]
