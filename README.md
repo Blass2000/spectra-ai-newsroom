@@ -5,7 +5,7 @@
 **WS Engineering Lab · Tell The People Media use case**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
-![Status](https://img.shields.io/badge/Status-RADAR%20prototype-6366F1)
+![Status](https://img.shields.io/badge/Status-Editorial%20prototype-6366F1)
 
 An independent, human-supervised newsroom pipeline for discovering public-interest stories and producing sourced two-to-five-minute videos.
 
@@ -39,9 +39,19 @@ Live feed option: `python -m agents.radar --feed HTTPS_FEED_URL` (replace placeh
 - [Functional specification](docs/functional-specification.md)
 - [Editorial governance](docs/editorial-governance.md)
 
+## Editorial-first MVP
+
+RADAR discovers candidates; VERITAS records human-supplied evidence and flags conflicting assessments; EDITOR proposes research questions; SCRIBE builds configurable script assignments (2–5 minutes). These are deterministic components, not autonomous agents. Candidate feeds are disabled pending validation.
+
+- [Editorial MVP roadmap](docs/editorial-mvp.md)
+- [Source registry](config/news_sources.json)
+- [Editorial profiles](config/editorial_profiles.json)
+
 ## Roadmap
 
-RADAR discovery → VERITAS verification → script and storyboard → authorized narration → licensed visuals and rendering → YouTube draft package.
+P0: live discovery → evidence retrieval → editorial ideas → LLM-assisted scripts and human review.
+
+P1: dashboard, export and SEO. P2: authorized narration, licensed visuals, rendering and distribution.
 
 No LLM, voice synthesis, video rendering or publishing integration is implemented yet. Synthetic fixtures are not actual news. All publication decisions remain with a human editor.
 
