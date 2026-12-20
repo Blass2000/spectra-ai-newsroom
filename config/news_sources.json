@@ -71,5 +71,95 @@
     "enabled": false,
     "validation": "pending",
     "publisher": "Al Jazeera"
+  },
+  {
+    "name": "Reuters",
+    "website": "https://www.reuters.com",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "Reuters"
+  },
+  {
+    "name": "Associated Press",
+    "website": "https://apnews.com",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "Associated Press"
+  },
+  {
+    "name": "Politico",
+    "website": "https://www.politico.com",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "Politico"
+  },
+  {
+    "name": "The Hill",
+    "website": "https://thehill.com",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "The Hill"
+  },
+  {
+    "name": "ProPublica",
+    "website": "https://www.propublica.org",
+    "url": null,
+    "category": "investigative",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "ProPublica"
+  },
+  {
+    "name": "Fox News",
+    "website": "https://www.foxnews.com",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "Fox News"
+  },
+  {
+    "name": "The Guardian",
+    "website": "https://www.theguardian.com/us",
+    "url": null,
+    "category": "reporting",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "The Guardian"
+  },
+  {
+    "name": "Congress.gov",
+    "website": "https://www.congress.gov",
+    "url": null,
+    "category": "primary",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "Congress.gov"
+  },
+  {
+    "name": "C-SPAN",
+    "website": "https://www.c-span.org",
+    "url": null,
+    "category": "proceedings",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "C-SPAN"
+  },
+  {
+    "name": "FactCheck.org",
+    "website": "https://www.factcheck.org",
+    "url": null,
+    "category": "fact_checking",
+    "enabled": false,
+    "validation": "pending",
+    "publisher": "FactCheck.org"
   }
 ]
