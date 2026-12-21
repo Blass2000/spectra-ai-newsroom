@@ -8,6 +8,7 @@ from briefing import run, fetch
 from agents.radar import discover
 from agents.cluster import cluster
 from agents.editor import ideas
+from agents.newsworthiness import rank, RULES
 from agents.veritas import review
 from agents.scribe import assignment
 st.set_page_config(page_title="SPECTRA Editorial Desk",page_icon="📡",layout="wide")
@@ -18,12 +19,17 @@ with st.sidebar:
     mode=st.radio("Data mode",["Synthetic demo","Live RSS pilot"])
     limit=st.slider("Story limit",1,10,5)
     selected=st.multiselect("Candidate feeds",[s["name"] for s in registry if s.get("url")],default=[])
+    categories=st.multiselect("Editorial categories",list(RULES),default=list(RULES))
+    other=st.checkbox("Include unclassified headlines")
+    with st.expander("Ranking weights"):
+        weights=[st.slider(label,0,100,value,5) for label,value in zip(["Political relevance","Public significance proxy","Discovery score","Publisher diversity","Editorial fit"],[30,25,20,15,10])]
+        st.caption(f"Total: {sum(weights)} / 100")
     consent=st.checkbox("I reviewed selected providers' feed usage terms")
     if st.button("Refresh briefing"):
         if mode=="Synthetic demo":
             records=json.loads(Path("examples/headlines.json").read_text())
             candidates=cluster(discover(records,datetime(2026,12,20,15,tzinfo=timezone.utc)))
-            st.session_state.brief={"ideas":ideas(candidates,limit),"health":[],"candidate_count":len(candidates),"mode":"Synthetic demo"}
+            st.session_state.brief={"ideas":ideas(candidates,limit),"health":[],"candidate_count":len(candidates),"raw_count":len(records),"candidates":candidates,"mode":"Synthetic demo"}
         elif consent and selected:
             with st.spinner("Retrieving selected feeds"):
                 st.session_state.brief={**run([s for s in registry if s["name"] in selected],fetch,datetime.now(timezone.utc),limit),"mode":"Live RSS pilot"}
@@ -34,13 +40,27 @@ if not brief:
     st.info("Choose a mode and refresh the briefing.")
     st.stop()
 st.warning(brief["mode"]+" — unverified discovery, not confirmed reporting.")
-st.metric("Candidate stories",brief["candidate_count"])
+if sum(weights)!=100:
+    st.error("Ranking weights must total 100.")
+    st.stop()
+ranked=rank(brief.get("candidates",[]),categories,weights,other or brief["mode"]=="Synthetic demo")
+shortlist=ideas(ranked,limit)
+a,b,c=st.columns(3)
+a.metric("Feed entries",brief.get("raw_count",0))
+b.metric("Candidate stories",brief["candidate_count"])
+c.metric("Editorial matches",len(ranked))
+st.caption("Headline-based heuristic scores; not verified significance or corroboration.")
 with st.expander("Source health"):
     st.json(brief["health"])
-if not brief["ideas"]:
+if not shortlist:
     st.info("No eligible stories. Check source health.")
     st.stop()
-story=st.selectbox("Select editorial topic",brief["ideas"],format_func=lambda x:x["topic"])
+st.subheader("Editorial shortlist")
+for item in shortlist:
+    with st.container(border=True):
+        st.write(item["topic"])
+        st.caption(" / ".join(item["categories"])+f' | Editorial score: {item["editorial_score"]}')
+story=st.selectbox("Select editorial topic",shortlist,format_func=lambda x:x["topic"])
 st.subheader("Research desk")
 for source in story["sources"]:
     st.write(source["url"])
