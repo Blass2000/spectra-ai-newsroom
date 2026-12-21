@@ -21,7 +21,7 @@ def run(registry, fetch, now, limit=5):
         except Exception as exc:
             health.append({"source":source["name"],"status":"error","error":type(exc).__name__})
     candidates = cluster(discover(records, now))
-    return {"as_of":now.isoformat(),"health":health,"candidate_count":len(candidates),"ideas":ideas(candidates,limit),"notice":"Unverified discovery only; review sources and relevance before scripting."}
+    return {"as_of":now.isoformat(),"health":health,"candidate_count":len(candidates),"raw_count":len(records),"candidates":candidates,"ideas":ideas(candidates,limit),"notice":"Unverified discovery only; review sources and relevance before scripting."}
 
 def fetch(url):
     with urlopen(Request(url,headers={"User-Agent":"SPECTRA local RSS pilot/0.1"}),timeout=12) as response:
