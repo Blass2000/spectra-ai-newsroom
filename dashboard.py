@@ -16,6 +16,40 @@ from agents.bridge import export_job, prompt, validate_result, save_result
 st.set_page_config(page_title="SPECTRA Editorial Desk",page_icon="📡",layout="wide")
 st.title("SPECTRA | Editorial Desk")
 st.caption("Tell The People Media · Discover / Research / Draft / Review")
+page=st.sidebar.radio("Workspace",["Editorial Desk","Content Library","Help Center"])
+if page=="Help Center":
+    st.header("Help Center")
+    st.markdown(Path("docs/user-guide.md").read_text(encoding="utf-8"))
+    st.stop()
+if page=="Content Library":
+    st.header("Content Library")
+    st.caption("Local drafts — verification and human approval required.")
+    folder=Path.home()/".spectra"/"editorial-library"
+    query=st.text_input("Search saved titles or topics").casefold().strip()
+    paths=sorted(folder.glob("*.json"),key=lambda p:p.stat().st_mtime,reverse=True)
+    if not paths:
+        st.info("No saved drafts yet. Import an editorial package in Editorial Desk.")
+    matches=0
+    for path in paths:
+        try:
+            saved=json.loads(path.read_text(encoding="utf-8"))
+            title=saved["title"]
+            if query not in (title+" "+saved.get("topic","")).casefold():
+                continue
+            matches+=1
+            with st.expander(title):
+                st.caption(saved.get("status","UNVERIFIED_DRAFT"))
+                st.text(saved["script"])
+                st.write(saved.get("description",""))
+                st.json(saved.get("sources",[]))
+                st.write(saved.get("limitations",[]))
+                st.download_button("Export editorial package",json.dumps(saved,indent=2),path.name,key=path.name)
+                st.download_button("Download narration",saved["script"],"script.txt",key="script_"+path.name)
+        except (ValueError,OSError,KeyError,TypeError,AttributeError):
+            st.caption("Unreadable draft: "+path.name)
+    if paths and not matches:
+        st.info("No matching readable drafts.")
+    st.stop()
 registry=json.loads(Path("config/news_sources.json").read_text())
 with st.sidebar:
     mode=st.radio("Data mode",["Synthetic demo","Live RSS pilot"])
@@ -157,12 +191,5 @@ else:
         st.caption(f"Draft words including source notes: {len(edited.split())} | Narration target: {job['target_words']}")
         st.download_button("Download editable draft (.txt)",edited,"script.txt")
     
-with st.expander("Local editorial library"):
-    folder=Path.home()/".spectra"/"editorial-library"
-    for path in sorted(folder.glob("*.json"),key=lambda p:p.stat().st_mtime,reverse=True):
-        try:
-            saved=json.loads(path.read_text(encoding="utf-8"))
-            st.write(saved["title"])
-            st.download_button("Export saved draft",json.dumps(saved,indent=2),path.name,key=path.name)
-        except (ValueError,OSError,KeyError):
-            st.caption("Unreadable draft: "+path.name)
+
+st.caption("Open Content Library in the sidebar to browse saved drafts.")
