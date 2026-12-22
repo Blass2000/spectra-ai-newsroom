@@ -48,6 +48,15 @@ Compose static TTP-branded 1080p images from locally installed virtual studios, 
 
 - [Production Studio operator guide](docs/production-studio.md)
 
+## Presentation and production tools
+
+- **Teleprompter Studio:** rehearsal of reviewed local scripts, adjustable pace, font size, mirroring and standalone offline HTML.
+- **Thumbnail Designer:** 1280 × 720 branded PNGs, user-provided imagery, dark and light styles.
+- **Broadcast presets:** reusable local layouts, including show copy and studio selections; no stored editorial approval.
+- **Motion graphics:** transparent self-contained HTML browser overlay with animated lower thirds, logo entrance and looping headline ticker. Not MP4 video.
+
+[Operator guide](docs/presentation-studio.md)
+
 ## Documentation
 
 - [Architecture](docs/architecture.md)

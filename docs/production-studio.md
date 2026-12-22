@@ -1,6 +1,6 @@
 # DIRECTOR — TTP Production Studio
 
-DIRECTOR v0.1 is a deterministic, local compositor for static Full HD broadcast graphics. It is not a live-streaming or video-generation service.
+DIRECTOR is a deterministic, local compositor for Full HD broadcast graphics. Static PNG export and animated HTML browser-source export are available. It is not a live-streaming or video-generation service.
 
 ## Create your first composition
 
@@ -19,7 +19,7 @@ DIRECTOR v0.1 is a deterministic, local compositor for static Full HD broadcast 
 - Output: 1920 × 1080 PNG, RGB for the composite and RGBA for the overlay.
 - Logos retain their original aspect ratio; the rendered version sits on a white tile for contrast. Transparency in the source is respected, but exterior white is not removed automatically. True SVG tracing and validated transparent logo derivatives remain future work.
 - All inputs stay local; no API or new credentials are used. Back up the asset folder separately.
-- The ticker is static; motion graphics, logo fly-ins, voice-over, video rendering, streaming and publishing integrations are not part of this release.
+- In the static mode, the ticker is static. Motion mode exports a local transparent HTML browser source with a moving ticker, logo entrance and lower-third entrance. MP4 rendering, voice-over, streaming and publishing integrations are not included. See [Presentation and production tools](presentation-studio.md).
 - Tests cover image decoding, dimensions, center transparency, flattening, logo preservation, failed uploads and text validation. The operator must still inspect their own artwork and broadcast layout.
 
 See the [brand identity](ttp-brand-identity.md) and [user guide](user-guide.md).

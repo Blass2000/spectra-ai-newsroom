@@ -1,5 +1,5 @@
 # SPECTRA Editorial Desk — User operating guide
-Sprint 10 prototype | Tell The People Media
+Sprint 11 prototype | Tell The People Media
 
 ## Start
 Open PowerShell:
@@ -36,6 +36,12 @@ Packages contain topic, title, script, description, keywords, sources, limitatio
 - Export the transparent 1080p PNG for layering over the host, or the flattened studio still for review. The screen is a still preview, not a live feed.
 - See [Production Studio guide](production-studio.md) for the full workflow. Logo and studio files stay under $HOME/.spectra/brand-assets and are not committed to GitHub.
 
+## Presentation and production extensions
+- **Teleprompter Studio**: load or paste a reviewed script, choose pace and text size, rehearse or export a standalone local HTML prompter.
+- **Thumbnail Designer**: select a studio or licensed photo, write a concise title, choose a TTP style and export a 1280 × 720 PNG.
+- **Production Studio**: save and apply named layout presets. Confirm LIVE/BREAKING NEWS each time. Switch to Motion graphics to preview an animated logo entrance, lower third and ticker; export a transparent HTML browser source.
+- See [Presentation and production tools](presentation-studio.md). No new API or online service is needed.
+
 ## Maintenance
 Stop Streamlit with Ctrl+C. From the repository directory:
 ```powershell
@@ -43,7 +49,7 @@ git pull --ff-only origin main
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m streamlit run dashboard.py --server.address 127.0.0.1
 ```
-Sprint 10 expects 40 tests; check final OK before restarting. Install updated requirements if Pillow is missing or older than 10.1. Do not overwrite local changes to resolve conflicts blindly.
+Sprint 11 expects 55 tests; check final OK before restarting. Install updated requirements if Pillow is missing or older than 10.1. Do not overwrite local changes to resolve conflicts blindly.
 
 ## Troubleshooting
 - Browser unavailable: check PowerShell and localhost:8501.
@@ -56,4 +62,4 @@ Sprint 10 expects 40 tests; check final OK before restarting. Install updated re
 - Missing drafts: check local library folder; it is not synced to GitHub.
 
 ## Scope and limitations
-Live RSS discovery and ranking are operational prototypes. Research ledger, manual bridge and local library are prototype features. Brand Studio and DIRECTOR provide locally installed studio backgrounds and static broadcast graphics. Automated article retrieval and factual verification, animation, voice-over, video rendering and automatic publishing are not implemented. See [TTP brand identity](ttp-brand-identity.md). Never treat imported drafts as approved reporting.
+Live RSS discovery and ranking are operational prototypes. Research ledger, manual bridge and local library are prototype features. Brand Studio and DIRECTOR provide locally installed studio backgrounds and static and browser-based motion graphics. Teleprompter, thumbnail design and local broadcast presets are available. Automated article retrieval and factual verification, voice-over, MP4 video rendering and automatic publishing are not implemented. See [TTP brand identity](ttp-brand-identity.md). Never treat imported drafts as approved reporting.

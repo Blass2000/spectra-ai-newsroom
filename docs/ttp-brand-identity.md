@@ -24,4 +24,4 @@ IDENTITY supplies reusable brand assets to VISION, DIRECTOR and AMPLIFY. Keep SP
 Original remains unchanged; transparent derivative has no exterior white background; vector scales cleanly; animation plays smoothly and preserves emblem; thumbnails remain legible at small sizes; branding never obscures source attribution or key content.
 
 ## Implementation status
-Brand Studio manages approved backgrounds locally. DIRECTOR preserves a local logo master and renders static Full HD overlays and studio stills using the brand palette. Logo artwork is not committed to the public repository. Transparent logo cleanup, true vector SVG and playable animation remain pending. See [Production Studio](production-studio.md).
+Brand Studio manages approved backgrounds locally. DIRECTOR preserves a local logo master and renders static Full HD overlays and studio stills using the brand palette. Logo artwork is not committed to the public repository. Transparent logo cleanup and true vector SVG remain pending. DIRECTOR now provides a browser-source logo entrance; standalone rendered intro video remains pending. See [Production Studio](production-studio.md).
