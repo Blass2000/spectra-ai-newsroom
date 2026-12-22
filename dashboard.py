@@ -16,7 +16,39 @@ from agents.bridge import export_job, prompt, validate_result, save_result, pars
 st.set_page_config(page_title="SPECTRA Editorial Desk",page_icon="📡",layout="wide")
 st.title("SPECTRA | Editorial Desk")
 st.caption("Tell The People Media · Discover / Research / Draft / Review")
-page=st.sidebar.radio("Workspace",["Editorial Desk","Content Library","Help Center"])
+page=st.sidebar.radio("Workspace",["Editorial Desk","Content Library","Brand Studio","Help Center"])
+if page=="Brand Studio":
+    from agents.identity import STUDIOS, PALETTE, studio_path
+    from PIL import Image
+    from io import BytesIO
+    st.header("TTP Brand Studio")
+    st.caption("Beyond the Headlines | Virtual Studios")
+    cols=st.columns(len(PALETTE))
+    for col,(name,color) in zip(cols,PALETTE.items()):
+        col.color_picker(name,color,disabled=True)
+    name=st.selectbox("Virtual studio",list(STUDIOS))
+    path=studio_path(name)
+    upload=st.file_uploader("Upload studio background",type=["png","jpg","jpeg"],key=name)
+    if upload and st.button("Save background locally"):
+        try:
+            with Image.open(BytesIO(upload.getvalue())) as im:
+                if im.width*im.height>24000000:
+                    raise ValueError("Image exceeds 24 megapixels.")
+                if abs(im.width/im.height-16/9)>0.03:
+                    raise ValueError("Choose a 16:9 landscape background.")
+                image=im.convert("RGB").resize((1920,1080),Image.Resampling.LANCZOS)
+                path.parent.mkdir(parents=True,exist_ok=True)
+                image.save(path,"PNG")
+            st.success("Studio background saved.")
+        except (OSError,ValueError,Image.DecompressionBombError) as exc:
+            st.error(str(exc))
+    if path.exists():
+        st.image(str(path),width="stretch")
+        st.download_button("Export 1080p studio background",path.read_bytes(),path.name,mime="image/png")
+    else:
+        st.info("Upload an approved background for this studio.")
+    st.caption("Use the exported PNG in your broadcast software. Virtual set artwork, not a physical newsroom.")
+    st.stop()
 if page=="Help Center":
     st.header("Help Center")
     st.markdown(Path("docs/user-guide.md").read_text(encoding="utf-8"))
