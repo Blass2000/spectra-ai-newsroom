@@ -57,6 +57,12 @@ Compose static TTP-branded 1080p images from locally installed virtual studios, 
 
 [Operator guide](docs/presentation-studio.md)
 
+## Intro & Outro Studio
+
+Create short, original TTP opening and closing motion sequences using optional local logo and studio assets. Three treatments, editable copy and 3–10 second durations produce silent 1920 × 1080 H.264 MP4 clips at 30 fps through local FFmpeg. Import the exported clips into OBS or a video editor; no automatic recording or publication.
+
+Install updated requirements, then see the [operator guide](docs/sequence-studio.md).
+
 ## Documentation
 
 - [Architecture](docs/architecture.md)
@@ -77,6 +83,6 @@ P0: live discovery → evidence retrieval → editorial ideas → LLM-assisted s
 
 P1: dashboard, export and SEO. P2: authorized narration, licensed visuals, rendering and distribution.
 
-Optional LLM drafting adapter is implemented but not validated with a live API request. No voice synthesis, video rendering or publishing integration is implemented. Synthetic fixtures are not actual news. All publication decisions remain with a human editor.
+Optional LLM drafting adapter is implemented but not validated with a live API request. No voice synthesis, full-story video assembly or publishing integration is implemented. Short intro/outro MP4 rendering is available. Synthetic fixtures are not actual news. All publication decisions remain with a human editor.
 
 Independent personal project; no employer data or affiliation implied.

@@ -19,7 +19,7 @@ DIRECTOR is a deterministic, local compositor for Full HD broadcast graphics. St
 - Output: 1920 × 1080 PNG, RGB for the composite and RGBA for the overlay.
 - Logos retain their original aspect ratio; the rendered version sits on a white tile for contrast. Transparency in the source is respected, but exterior white is not removed automatically. True SVG tracing and validated transparent logo derivatives remain future work.
 - All inputs stay local; no API or new credentials are used. Back up the asset folder separately.
-- In the static mode, the ticker is static. Motion mode exports a local transparent HTML browser source with a moving ticker, logo entrance and lower-third entrance. MP4 rendering, voice-over, streaming and publishing integrations are not included. See [Presentation and production tools](presentation-studio.md).
+- In the static mode, the ticker is static. Motion mode exports a local transparent HTML browser source with a moving ticker, logo entrance and lower-third entrance. The overlay does not render MP4. Use Intro & Outro Studio for short full-frame MP4 clips. Voice-over, full-story assembly, streaming and publishing integrations are not included. See [Presentation and production tools](presentation-studio.md).
 - Tests cover image decoding, dimensions, center transparency, flattening, logo preservation, failed uploads and text validation. The operator must still inspect their own artwork and broadcast layout.
 
 See the [brand identity](ttp-brand-identity.md) and [user guide](user-guide.md).

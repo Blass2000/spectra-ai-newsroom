@@ -16,7 +16,7 @@ from agents.bridge import export_job, prompt, validate_result, save_result, pars
 st.set_page_config(page_title="SPECTRA Editorial Desk",page_icon="📡",layout="wide")
 st.title("SPECTRA | Editorial Desk")
 st.caption("Tell The People Media · Discover / Research / Draft / Review")
-page=st.sidebar.radio("Workspace",["Editorial Desk","Content Library","Brand Studio","Production Studio","Teleprompter Studio","Thumbnail Designer","Help Center"])
+page=st.sidebar.radio("Workspace",["Editorial Desk","Content Library","Brand Studio","Production Studio","Teleprompter Studio","Thumbnail Designer","Intro & Outro Studio","Help Center"])
 if page=="Brand Studio":
     from agents.identity import STUDIOS, PALETTE, studio_path
     from PIL import Image
@@ -60,6 +60,10 @@ if page=="Teleprompter Studio":
 if page=="Thumbnail Designer":
     from presentation_studio import show_thumbnail
     show_thumbnail()
+    st.stop()
+if page=="Intro & Outro Studio":
+    from sequence_studio import show_sequence_studio
+    show_sequence_studio()
     st.stop()
 if page=="Help Center":
     st.header("Help Center")

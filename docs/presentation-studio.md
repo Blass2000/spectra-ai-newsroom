@@ -29,7 +29,7 @@ In Production Studio, select **Motion graphics** instead of **Static still**. Th
 
 - Open the HTML in a compatible browser for review. For a live show, add it as a local browser source in your broadcast application at 1920 × 1080. Keep the exported file on your computer. Position the browser source above your camera; place the studio background below the camera.
 - Refresh the browser source to replay the entrance. The preview uses the selected studio image, but the export contains only the overlay.
-- The motion export is HTML, not a video file. No MP4, alpha-channel video, audio, livestream, or recording integration is included. Check playback and transparency in your actual broadcast software before a show.
+- The motion export is HTML, not a video file. The motion overlay itself has no MP4, alpha-channel video, audio, livestream, or recording integration. For short full-frame opening/closing MP4s, use [Intro & Outro Studio](sequence-studio.md). Check playback and transparency in your actual broadcast software before a show.
 
 ## Verification
 
