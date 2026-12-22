@@ -37,3 +37,25 @@ def save_result(data, directory):
     with path.open("x",encoding="utf-8") as f:
         json.dump(data,f,ensure_ascii=False,indent=2)
     return path
+
+def parse_import(raw):
+    """Accept strict JSON and narrowly repair known clipboard formatting artifacts."""
+    import re
+    text=raw.strip().lstrip("\ufeff")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+    # Strip a single surrounding Markdown code fence.
+    fenced=re.fullmatch(r"\x60{3}(?:json)?[ \t]*\r?\n(.*?)\r?\n\x60{3}",text,re.S|re.I)
+    if fenced:
+        text=fenced.group(1)
+    # Only repair physical line boundaries and indentation entities.
+    text=re.sub(r"\\[ \t]*\r?\n","\n",text)
+    text=re.sub(r"(?m)^[ \t]*(?:&#x20;|&#32;|&nbsp;)+"," ",text)
+    # Repair Markdown escapes in URL fields, not narration strings.
+    text=re.sub(r'("url"\s*:\s*")([^"\r\n]*)(")',lambda m:m[1]+m[2].replace(r"\:",":").replace(r"\.",".")+m[3],text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid editorial JSON at line {exc.lineno}, column {exc.colno}. Copy the complete JSON object or request a JSON file from ChatGPT.") from exc
