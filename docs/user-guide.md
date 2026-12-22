@@ -1,5 +1,5 @@
 # SPECTRA Editorial Desk — User operating guide
-Sprint 07 prototype | Tell The People Media
+Sprint 10 prototype | Tell The People Media
 
 ## Start
 Open PowerShell:
@@ -19,7 +19,7 @@ Open http://127.0.0.1:8501 and keep PowerShell running.
 7. Select ChatGPT manual (no API). Copy the displayed complete prompt or download chatgpt-prompt.txt and upload it into ChatGPT. The complete assignment JSON is also available. No API call is made in manual mode.
 8. Ask ChatGPT to research accessible primary sources and independent reporting, verify dates and claims, distinguish evidence from allegations and return the specified JSON. If research is insufficient, hold the story rather than invent facts.
 9. Review the returned sources and narration. Copy the JSON object only (without Markdown fences). Keep the original topic selected and paste into Paste completed editorial JSON. Click Validate and save editorial draft.
-10. Review the imported title and script. Download narration as script.txt. Expand Local editorial library to export previous packages.
+10. Review the imported title and script. Download narration as script.txt. Open Content Library to export previous packages.
 11. Verify all claims and source URLs, check attribution and rights, and obtain human editorial approval before production or publication.
 
 ## Local library
@@ -29,6 +29,13 @@ explorer "$HOME\.spectra\editorial-library"
 ```
 Packages contain topic, title, script, description, keywords, sources, limitations and UNVERIFIED_DRAFT status. Back up this folder separately. Structural validation does not verify facts or enforce a publication hold.
 
+## Production Studio — DIRECTOR
+- Add backgrounds in Brand Studio.
+- Open Production Studio, select a locally installed studio and upload/save the official logo.
+- Add your approved headline, host name or attribution, optional static ticker and accurate broadcast indicator.
+- Export the transparent 1080p PNG for layering over the host, or the flattened studio still for review. The screen is a still preview, not a live feed.
+- See [Production Studio guide](production-studio.md) for the full workflow. Logo and studio files stay under $HOME/.spectra/brand-assets and are not committed to GitHub.
+
 ## Maintenance
 Stop Streamlit with Ctrl+C. From the repository directory:
 ```powershell
@@ -36,7 +43,7 @@ git pull --ff-only origin main
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m streamlit run dashboard.py --server.address 127.0.0.1
 ```
-Sprint 07 expects 27 tests; check final OK before restarting. Do not overwrite local changes to resolve conflicts blindly.
+Sprint 10 expects 40 tests; check final OK before restarting. Install updated requirements if Pillow is missing or older than 10.1. Do not overwrite local changes to resolve conflicts blindly.
 
 ## Troubleshooting
 - Browser unavailable: check PowerShell and localhost:8501.
@@ -49,4 +56,4 @@ Sprint 07 expects 27 tests; check final OK before restarting. Do not overwrite l
 - Missing drafts: check local library folder; it is not synced to GitHub.
 
 ## Scope and limitations
-Live RSS discovery and ranking are operational prototypes. Research ledger, manual bridge and local library are prototype features; full round-trip validation remains pending. Automated article retrieval and factual verification, TTP production branding, voice-over, video rendering and automatic publishing are not implemented. See [TTP brand identity](ttp-brand-identity.md). Never treat imported drafts as approved reporting.
+Live RSS discovery and ranking are operational prototypes. Research ledger, manual bridge and local library are prototype features. Brand Studio and DIRECTOR provide locally installed studio backgrounds and static broadcast graphics. Automated article retrieval and factual verification, animation, voice-over, video rendering and automatic publishing are not implemented. See [TTP brand identity](ttp-brand-identity.md). Never treat imported drafts as approved reporting.

@@ -42,6 +42,12 @@ python -m unittest discover -s tests -v
 
 Live feed option: `python -m agents.radar --feed HTTPS_FEED_URL` (replace placeholder with a trusted RSS/Atom URL).
 
+## DIRECTOR | Production Studio
+
+Compose static TTP-branded 1080p images from locally installed virtual studios, a preserved logo master, lower thirds, optional status indicators and static ticker copy. Export either a transparent broadcast overlay or a flattened studio still. All rendering is local, with no API, live streaming or automated publishing.
+
+- [Production Studio operator guide](docs/production-studio.md)
+
 ## Documentation
 
 - [Architecture](docs/architecture.md)

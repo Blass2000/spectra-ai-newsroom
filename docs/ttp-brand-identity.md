@@ -1,6 +1,6 @@
 # TTP broadcast identity — IDENTITY
 
-Status: approved direction; production assets pending.
+Status: approved direction; local studio backgrounds and static broadcast overlays available.
 
 ## Brand preservation
 Preserve the original user-supplied TTP circular red, white and blue emblem unchanged as the master. Derivatives must preserve lettering, stars, stripes and proportions. Do not replace the master with an AI-generated approximation.
@@ -24,4 +24,4 @@ IDENTITY supplies reusable brand assets to VISION, DIRECTOR and AMPLIFY. Keep SP
 Original remains unchanged; transparent derivative has no exterior white background; vector scales cleanly; animation plays smoothly and preserves emblem; thumbnails remain legible at small sizes; branding never obscures source attribution or key content.
 
 ## Implementation status
-Brand direction and storyboard concept approved. Original binary, generated concept board, transparent PNG, vector SVG and playable animation are not yet committed. No rendering or application integration is implemented.
+Brand Studio manages approved backgrounds locally. DIRECTOR preserves a local logo master and renders static Full HD overlays and studio stills using the brand palette. Logo artwork is not committed to the public repository. Transparent logo cleanup, true vector SVG and playable animation remain pending. See [Production Studio](production-studio.md).

@@ -16,7 +16,7 @@ from agents.bridge import export_job, prompt, validate_result, save_result, pars
 st.set_page_config(page_title="SPECTRA Editorial Desk",page_icon="📡",layout="wide")
 st.title("SPECTRA | Editorial Desk")
 st.caption("Tell The People Media · Discover / Research / Draft / Review")
-page=st.sidebar.radio("Workspace",["Editorial Desk","Content Library","Brand Studio","Help Center"])
+page=st.sidebar.radio("Workspace",["Editorial Desk","Content Library","Brand Studio","Production Studio","Help Center"])
 if page=="Brand Studio":
     from agents.identity import STUDIOS, PALETTE, studio_path
     from PIL import Image
@@ -48,6 +48,10 @@ if page=="Brand Studio":
     else:
         st.info("Upload an approved background for this studio.")
     st.caption("Use the exported PNG in your broadcast software. Virtual set artwork, not a physical newsroom.")
+    st.stop()
+if page=="Production Studio":
+    from production_studio import show_production_studio
+    show_production_studio()
     st.stop()
 if page=="Help Center":
     st.header("Help Center")
